@@ -250,10 +250,32 @@
         and AI research agents never backtest on silently stitched corporate histories or leaked future timestamps.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/automorphic-research/pit-spine-us" target="_blank" rel="noopener">Explore pit-spine-us (v0.1.0)</a>
-        <a class="btn" href="https://huggingface.co/datasets/automorphic-research/us-pit-sec-evidence" target="_blank" rel="noopener">Hugging Face Dataset (CC BY 4.0)</a>
-        <a class="btn" href="https://github.com/automorphic-research/pit-spine-us/blob/main/reports/001-us-equity-data-truth/report.md" target="_blank" rel="noopener">Read Report #001</a>
+        <a class="btn btn-primary" href="https://github.com/automorphic-research/pit-spine-us" target="_blank" rel="noopener">pit-spine-us (v0.1.0 · DOI)</a>
+        <a class="btn" href="https://github.com/automorphic-research/accounting-revisions-us" target="_blank" rel="noopener">accounting-revisions-us (15,854 Issuers)</a>
+        <a class="btn" href="https://huggingface.co/automorphic-research" target="_blank" rel="noopener">Hugging Face Datasets (CC BY 4.0)</a>
       </div>
+    </section>
+
+    <section id="revisions">
+      <div class="sec-label">New Full-Universe Public-Domain Database</div>
+      <h2><code>automorphic-revisions</code> (<code>accounting-revisions-us</code>)</h2>
+      <p class="sec-desc">
+        The first open-source, bi-temporal U.S. SEC XBRL ledger separating unannounced <strong>"Little-r" silent financial revisions</strong>
+        from formal "Big-R" restatements across <strong>15,854 SEC registrants</strong> (including delisted &amp; bankrupt companies — zero survivorship bias),
+        compressed to <strong>17.7 MB</strong> of Parquet for zero-download DuckDB queries.
+      </p>
+      <div class="badge-row">
+        <span class="pill pill-green">15,854 U.S. Issuers · 270,764 Revisions</span>
+        <span class="pill">82.8% Silent Little-r · 60.85% Downward</span>
+        <span class="pill">143,990 Accounting Red Flags</span>
+        <span class="pill">Median Lag: 365 Days</span>
+      </div>
+      <div class="code-head"><span>Query All 15,854 U.S. Issuers on Hugging Face (Zero Download)</span><span>DuckDB SQL</span></div>
+<pre>SELECT ticker, entity_name, period_end, first_filed_date, revised_filed_date, lag_days,
+       first_value, revised_value, round(delta_pct * 100, 2) AS delta_pct_100
+FROM 'hf://datasets/automorphic-research/us-accounting-revisions-pit/xbrl_silent_revisions.parquet'
+WHERE revision_type = 'little_r_silent' AND canonical_metric = 'net_income' AND is_downward_revision = TRUE
+ORDER BY delta_abs ASC LIMIT 20;</pre>
     </section>
 
     <section id="flagship">
