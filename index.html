@@ -8,15 +8,15 @@
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <style>
     :root {
-      --bg: #0a0e15;
-      --surface: #101622;
-      --surface-2: #141c2b;
-      --border: #222d40;
-      --border-strong: #32425c;
-      --text: #e8edf4;
-      --muted: #93a3b8;
-      --accent: #c8a96a;
-      --accent-soft: rgba(200, 169, 106, 0.14);
+      --bg: #0b0c10;
+      --surface: #111319;
+      --surface-2: #171a22;
+      --border: #232732;
+      --border-strong: #343a49;
+      --text: #f3f5f8;
+      --muted: #949ba8;
+      --accent: #ffffff;
+      --accent-soft: rgba(255, 255, 255, 0.08);
       --green: #4ade80;
       --red: #f87171;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -26,7 +26,7 @@
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: radial-gradient(circle at 18% 0%, #141e30 0%, var(--bg) 52%);
+      background: var(--bg);
       color: var(--text);
       font-family: var(--sans);
       line-height: 1.65;
@@ -113,12 +113,12 @@
     }
     .btn:hover { border-color: var(--accent); background: var(--surface-2); text-decoration: none; }
     .btn-primary {
-      background: var(--accent);
-      color: #0a0e15;
-      border-color: var(--accent);
+      background: #ffffff;
+      color: #0b0c10;
+      border-color: #ffffff;
       font-weight: 600;
     }
-    .btn-primary:hover { background: #d6ba7d; border-color: #d6ba7d; color: #0a0e15; }
+    .btn-primary:hover { background: #e2e6ec; border-color: #e2e6ec; color: #0b0c10; }
 
     /* Sections */
     section { padding: 56px 0; border-bottom: 1px solid var(--border); }

@@ -1,42 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Automorphic Research Logo">
-  <defs>
-    <radialGradient id="bgGlow" cx="50%" cy="50%" r="55%">
-      <stop offset="0%" stop-color="#151D2B"/>
-      <stop offset="100%" stop-color="#0A0E15"/>
-    </radialGradient>
-    <clipPath id="diskClip">
-      <circle cx="256" cy="256" r="184"/>
-    </clipPath>
-  </defs>
-
-  <!-- Deep slate institutional field -->
-  <rect width="512" height="512" rx="96" fill="url(#bgGlow)"/>
-  <rect x="16" y="16" width="480" height="480" rx="82" fill="none" stroke="#263244" stroke-width="2"/>
-
-  <!-- Poincare hyperbolic disk boundary -->
-  <circle cx="256" cy="256" r="184" fill="none" stroke="#DCE5F0" stroke-width="5"/>
-  <circle cx="256" cy="256" r="198" fill="none" stroke="#2F3D52" stroke-width="1.5" stroke-dasharray="4 8"/>
-
-  <!-- Orthogonal hyperbolic geodesics (cuspidal fundamental domain) -->
-  <g clip-path="url(#diskClip)" fill="none">
-    <!-- Primary orthogonal axes -->
-    <line x1="72" y1="256" x2="440" y2="256" stroke="#36465E" stroke-width="1.5"/>
-    <line x1="256" y1="72" x2="256" y2="440" stroke="#36465E" stroke-width="1.5"/>
-
-    <!-- Four hyperbolic arcs orthogonal to boundary disk -->
-    <circle cx="256" cy="40"  r="116" stroke="#DCE5F0" stroke-width="4"/>
-    <circle cx="256" cy="472" r="116" stroke="#DCE5F0" stroke-width="4"/>
-    <circle cx="40"  cy="256" r="116" stroke="#DCE5F0" stroke-width="4"/>
-    <circle cx="472" cy="256" r="116" stroke="#DCE5F0" stroke-width="4"/>
-
-    <!-- Secondary diagonal hyperbolic geodesics -->
-    <circle cx="103" cy="103" r="116" stroke="#6E829E" stroke-width="2.2"/>
-    <circle cx="409" cy="103" r="116" stroke="#6E829E" stroke-width="2.2"/>
-    <circle cx="103" cy="409" r="116" stroke="#6E829E" stroke-width="2.2"/>
-    <circle cx="409" cy="409" r="116" stroke="#6E829E" stroke-width="2.2"/>
-  </g>
-
-  <!-- Central invariant fixed point ("得一" / Invariant Kernel) -->
-  <circle cx="256" cy="256" r="34" fill="#0A0E15" stroke="#C8A96A" stroke-width="4.5"/>
-  <circle cx="256" cy="256" r="11" fill="#C8A96A"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Automorphic Research">
+  <rect width="512" height="512" fill="#0B0C10"/>
+  <path d="M 248 156 L 252 156 L 252 310 C 216.0 310.0 197.0 338.0 178 356 L 131 356 Z" fill="#FFFFFF"/>
+  <path d="M 260 156 L 264 156 L 381 356 L 334 356 C 315.0 338.0 296.0 310.0 260 310 Z" fill="#FFFFFF"/>
 </svg>
