@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Automorphic Research (得一研究) — Open-Source Quantitative Data Verification Lab</title>
-  <meta name="description" content="Open-source quantitative data verification lab. Strict point-in-time causality, entity identity audits, cost realism, and reproducible falsification." />
+  <meta name="description" content="Open-source quantitative data verification lab. Strict point-in-time causality, entity identity audits, fail-closed CI guardrails, and reproducible SEC EDGAR evidence." />
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <style>
     :root {
@@ -18,6 +18,7 @@
       --accent: #ffffff;
       --accent-soft: rgba(255, 255, 255, 0.08);
       --green: #4ade80;
+      --amber: #fbbf24;
       --red: #f87171;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -42,7 +43,7 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(12px);
-      background: rgba(10, 14, 21, 0.85);
+      background: rgba(11, 12, 16, 0.88);
       border-bottom: 1px solid var(--border);
     }
     .nav-inner {
@@ -63,12 +64,12 @@
     .brand:hover { text-decoration: none; }
     .brand img { width: 34px; height: 34px; border-radius: 7px; display: block; }
     .brand-sub { color: var(--muted); font-weight: 400; font-size: 0.9rem; margin-left: 6px; }
-    nav { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; }
+    nav { display: flex; align-items: center; gap: 20px; font-size: 0.9rem; }
     nav a { color: var(--muted); }
     nav a:hover { color: var(--text); text-decoration: none; }
 
     /* Hero */
-    .hero { padding: 76px 0 56px; border-bottom: 1px solid var(--border); }
+    .hero { padding: 72px 0 54px; border-bottom: 1px solid var(--border); }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -79,23 +80,23 @@
       text-transform: uppercase;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid rgba(200, 169, 106, 0.3);
+      border: 1px solid var(--border-strong);
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 22px;
     }
     h1 {
-      font-size: clamp(2.1rem, 4.6vw, 3.2rem);
+      font-size: clamp(2.05rem, 4.4vw, 3.1rem);
       line-height: 1.15;
       letter-spacing: -0.03em;
       margin: 0 0 18px;
       max-width: 820px;
     }
     .lead {
-      font-size: 1.12rem;
+      font-size: 1.08rem;
       color: var(--muted);
-      max-width: 720px;
-      margin: 0 0 32px;
+      max-width: 740px;
+      margin: 0 0 28px;
     }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
@@ -104,7 +105,7 @@
       gap: 8px;
       padding: 11px 18px;
       border-radius: 8px;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       font-weight: 500;
       border: 1px solid var(--border-strong);
       color: var(--text);
@@ -121,21 +122,21 @@
     .btn-primary:hover { background: #e2e6ec; border-color: #e2e6ec; color: #0b0c10; }
 
     /* Sections */
-    section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+    section { padding: 54px 0; border-bottom: 1px solid var(--border); }
     .sec-label {
       font-family: var(--mono);
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent);
+      color: var(--muted);
       margin-bottom: 8px;
     }
     h2 {
-      font-size: 1.65rem;
+      font-size: 1.6rem;
       letter-spacing: -0.02em;
       margin: 0 0 12px;
     }
-    .sec-desc { color: var(--muted); max-width: 740px; margin: 0 0 28px; }
+    .sec-desc { color: var(--muted); max-width: 760px; margin: 0 0 26px; }
 
     /* Cards & Grids */
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
@@ -146,12 +147,12 @@
       border-radius: 12px;
       padding: 22px;
     }
-    .card h3 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: -0.01em; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.93rem; }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .card h3 { margin: 0 0 8px; font-size: 1.03rem; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
     .pill {
       font-family: var(--mono);
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       padding: 4px 10px;
       border-radius: 6px;
       border: 1px solid var(--border-strong);
@@ -159,16 +160,70 @@
       color: var(--text);
     }
     .pill-green { border-color: rgba(74, 222, 128, 0.35); color: var(--green); }
+    .pill-amber { border-color: rgba(251, 191, 36, 0.35); color: var(--amber); }
+
+    /* Founder Card */
+    .founder-card {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 26px 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: start;
+    }
+    .founder-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .founder-handle {
+      font-family: var(--mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .founder-role {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .founder-bio {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.94rem;
+      max-width: 680px;
+    }
+    .founder-bio strong { color: var(--text); }
+    .founder-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 210px;
+    }
+    .founder-links a {
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      text-align: center;
+    }
+    .founder-links a:hover { border-color: var(--accent); text-decoration: none; }
 
     /* Table */
     .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { font-family: var(--mono); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--surface-2); }
+    th { font-family: var(--mono); font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); background: var(--surface-2); }
     tr:last-child td { border-bottom: none; }
     code {
       font-family: var(--mono);
-      font-size: 0.86em;
+      font-size: 0.85em;
       background: rgba(147, 163, 184, 0.12);
       padding: 2px 6px;
       border-radius: 4px;
@@ -178,14 +233,14 @@
     /* Code blocks */
     pre {
       margin: 0;
-      padding: 18px 20px;
+      padding: 16px 18px;
       background: #070a0f;
       border: 1px solid var(--border);
       border-radius: 10px;
       overflow-x: auto;
       font-family: var(--mono);
-      font-size: 0.85rem;
-      line-height: 1.6;
+      font-size: 0.82rem;
+      line-height: 1.58;
       color: #dbe4f0;
     }
     .code-head {
@@ -193,19 +248,22 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
       margin-bottom: 8px;
     }
+    .out-fail { color: var(--red); }
+    .out-pass { color: var(--green); }
+    .out-abstain { color: var(--amber); }
 
     /* Governance Box */
     .gov-box {
-      background: linear-gradient(180deg, rgba(20, 28, 43, 0.7), rgba(16, 22, 34, 0.9));
+      background: var(--surface);
       border: 1px solid var(--border-strong);
       border-left: 3px solid var(--accent);
       border-radius: 10px;
       padding: 20px 22px;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       color: var(--muted);
     }
     .gov-box strong { color: var(--text); }
@@ -213,14 +271,15 @@
     footer {
       padding: 36px 0 48px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 
-    @media (max-width: 640px) {
+    @media (max-width: 720px) {
       .brand-sub { display: none; }
-      nav { gap: 14px; font-size: 0.86rem; }
+      nav { gap: 14px; font-size: 0.85rem; }
       .hero { padding: 48px 0 40px; }
+      .founder-card { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -233,113 +292,103 @@
       </a>
       <nav>
         <a href="#flagship">pit-spine-us</a>
-        <a href="#evidence">SEC Evidence</a>
-        <a href="#invariants">Invariants</a>
-        <a href="#contact">Contact</a>
+        <a href="#evidence">BBBY Proof</a>
+        <a href="#founder">Founder</a>
+        <a href="#revisions">Revisions Preview</a>
+        <a href="#contact">Collaborate</a>
       </nav>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div class="eyebrow">Hong Kong · Open-Source Quantitative Verification Lab</div>
+      <div class="eyebrow">Hong Kong · Open-Source Quantitative Data Verification Lab</div>
       <h1>Point-in-time data integrity for quantitative research — fail closed by design.</h1>
       <p class="lead">
-        <strong>Automorphic Research (得一研究)</strong> builds clean-room verification infrastructure,
-        primary-source SEC EDGAR provenance tables, and deterministic guardrails so quantitative pipelines
-        and AI research agents never backtest on silently stitched corporate histories or leaked future timestamps.
+        <strong>Automorphic Research (得一研究)</strong> builds fail-closed verification tools,
+        curated primary-source SEC EDGAR evidence manifests, and reproducible diagnostics so quantitative pipelines
+        and AI coding agents catch recycled tickers, coverage gaps, and bi-temporal leakage before backtesting.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://github.com/automorphic-research/pit-spine-us" target="_blank" rel="noopener">pit-spine-us (v0.1.0 · DOI)</a>
-        <a class="btn" href="https://github.com/automorphic-research/accounting-revisions-us" target="_blank" rel="noopener">accounting-revisions-us (15,854 Issuers)</a>
-        <a class="btn" href="https://huggingface.co/automorphic-research" target="_blank" rel="noopener">Hugging Face Datasets (CC BY 4.0)</a>
+        <a class="btn btn-primary" href="#flagship">Run 15-Second Demo (v0.1.1)</a>
+        <a class="btn" href="https://github.com/automorphic-research/pit-spine-us" target="_blank" rel="noopener">pit-spine-us on GitHub</a>
+        <a class="btn" href="#founder">Founder &amp; Collaboration</a>
+        <a class="btn" href="https://huggingface.co/automorphic-research" target="_blank" rel="noopener">Hugging Face Datasets</a>
       </div>
-    </section>
-
-    <section id="revisions">
-      <div class="sec-label">New Full-Universe Public-Domain Database</div>
-      <h2><code>automorphic-revisions</code> (<code>accounting-revisions-us</code>)</h2>
-      <p class="sec-desc">
-        The first open-source, bi-temporal U.S. SEC XBRL ledger separating unannounced <strong>"Little-r" silent financial revisions</strong>
-        from formal "Big-R" restatements across <strong>15,854 SEC registrants</strong> (including delisted &amp; bankrupt companies — zero survivorship bias),
-        compressed to <strong>17.7 MB</strong> of Parquet for zero-download DuckDB queries.
-      </p>
-      <div class="badge-row">
-        <span class="pill pill-green">15,854 U.S. Issuers · 270,764 Revisions</span>
-        <span class="pill">82.8% Silent Little-r · 60.85% Downward</span>
-        <span class="pill">143,990 Accounting Red Flags</span>
-        <span class="pill">Median Lag: 365 Days</span>
-      </div>
-      <div class="code-head"><span>Query All 15,854 U.S. Issuers on Hugging Face (Zero Download)</span><span>DuckDB SQL</span></div>
-<pre>SELECT ticker, entity_name, period_end, first_filed_date, revised_filed_date, lag_days,
-       first_value, revised_value, round(delta_pct * 100, 2) AS delta_pct_100
-FROM 'hf://datasets/automorphic-research/us-accounting-revisions-pit/xbrl_silent_revisions.parquet'
-WHERE revision_type = 'little_r_silent' AND canonical_metric = 'net_income' AND is_downward_revision = TRUE
-ORDER BY delta_abs ASC LIMIT 20;</pre>
     </section>
 
     <section id="flagship">
-      <div class="sec-label">Flagship Open-Source Release</div>
-      <h2><code>automorphic-pit</code> (<code>pit-spine-us</code> v0.1.0)</h2>
+      <div class="sec-label">Flagship Open-Source Tool · PyPI &amp; CERN Zenodo DOI</div>
+      <h2><code>automorphic-pit</code> (<code>pit-spine-us</code> v0.1.1)</h2>
       <p class="sec-desc">
-        A fail-closed US equity point-in-time (PIT) and ticker-reuse auditor with a clean-room SEC EDGAR evidence builder,
-        CI gate, and zero-dependency read-only MCP server for Claude Code, Codex CLI, and Cursor.
+        A fail-closed US equity point-in-time (PIT) and ticker-reuse auditor with curated SEC EDGAR evidence cards,
+        CI exit codes (<code>0</code> PASS/WARN · <code>1</code> FAIL · <code>2</code> ABSTAIN), and a stdlib JSON-RPC 2.0 read-only MCP server.
       </p>
 
       <div class="badge-row">
+        <a class="pill pill-green" href="https://pypi.org/project/automorphic-pit/" target="_blank" rel="noopener">PyPI: automorphic-pit==0.1.1</a>
         <span class="pill pill-green">CI: Python 3.10–3.13 Verified</span>
-        <a class="pill" href="https://doi.org/10.5281/zenodo.25014069" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25014069</a>
-        <span class="pill">Code: MIT</span>
-        <span class="pill">Evidence Data: CC BY 4.0</span>
-        <span class="pill">MCP: Read-Only · Zero Telemetry</span>
+        <a class="pill" href="https://doi.org/10.5281/zenodo.25014068" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25014068</a>
+        <span class="pill">Code: MIT · Evidence: CC BY 4.0</span>
       </div>
 
       <div class="grid-2" style="margin-bottom: 20px;">
-        <div class="card">
-          <h3>1. Three-Layer Entity Identity Audit</h3>
-          <p>Separates legal issuer (<code>CIK</code>), security instrument, and reusable <code>ticker</code>. Catches cross-entity reuse stitching (<code>BBBY</code>, <code>DELL</code>, <code>ARM</code>) while passing legitimate same-CIK renames (<code>FB→META</code>, <code>GPS→GAP</code>, <code>SQ→XYZ</code>).</p>
+        <div>
+          <div class="code-head"><span>1. Try Locally in 15 Seconds (No Own Data Needed)</span><span>Bash</span></div>
+<pre>pip install automorphic-pit==0.1.1
+
+# Built-in FAIL / PASS / ABSTAIN showcase
+automorphic-pit demo
+
+# Inspect curated SEC EDGAR evidence for BBBY
+automorphic-pit lookup BBBY
+
+# Audit your own CSV (or install [parquet] for Parquet)
+automorphic-pit audit-prices prices.csv --format json</pre>
         </div>
-        <div class="card">
-          <h3>2. Survivorship &amp; Honest Completeness</h3>
-          <p>Flags survivor-only panels (<code>dead_name_ratio == 0.0</code>) against 9 SEC Form <code>25-NSE</code> termination sentinels and explicitly marks universe completeness unverified unless a PIT reference universe is provided.</p>
-        </div>
-        <div class="card">
-          <h3>3. Bi-Temporal &amp; EDGAR Lag Enforcement</h3>
-          <p>Detects missing or timezone-naive <code>available_at</code>, retroactive availability, direct look-ahead leakage, 5-minute EDGAR dissemination lag violations, and unversioned restatement collisions.</p>
-        </div>
-        <div class="card">
-          <h3>4. Zero-Dependency Read-Only MCP Server</h3>
-          <p>Pure Python stdlib JSON-RPC 2.0 over stdio. Lets AI research agents verify local CSV/Parquet panels deterministically without uploading proprietary data to any external server.</p>
+        <div>
+          <div class="code-head"><span>2. Verified Output of <code>automorphic-pit demo</code></span><span>Stdout</span></div>
+<pre>=== Automorphic PIT Built-In Demo ===
+
+1) Bare-ticker BBBY (2021..2025): <span class="out-fail">FAIL (exit 1)</span>
+   [FAIL] KNOWN_US_TICKER_REUSE_CLASH:
+   Bare ticker BBBY spans 2021-01-04..2025-10-15
+   across CIKs ['0000886158', '0001130713'].
+
+2) Same-CIK rename FB-&gt;META (0001326801): <span class="out-pass">PASS (exit 0)</span>
+
+3) Date-only available_at: <span class="out-abstain">ABSTAIN (exit 2)</span>
+   [ABSTAIN] DATE_ONLY_AVAILABLE_AT:
+   YYYY-MM-DD risks same-day look-ahead leakage.</pre>
         </div>
       </div>
 
       <div class="grid-2">
-        <div>
-          <div class="code-head"><span>CLI &amp; CI Gate Quick Start</span><span>Bash</span></div>
-<pre>pip install "git+https://github.com/automorphic-research/pit-spine-us.git"
-
-# Look up primary-source SEC reuse records
-automorphic-pit lookup BBBY
-
-# Fail-closed audit of a local equity price panel (exit 0/1/2)
-automorphic-pit audit-prices prices.parquet --format markdown</pre>
+        <div class="card">
+          <h3>1. Ticker Reuse vs. Legitimate Rename</h3>
+          <p>Audits <code>(ticker, cik)</code> continuity against <code>entity_map</code> bounds and curated SEC evidence—catching bare-ticker cross-entity stitches (<code>BBBY</code>, <code>DELL</code>, <code>ARM</code>) and bogus/mismatched CIKs while passing documented same-CIK controls (<code>FB→META</code>, <code>GPS→GAP</code>, <code>SQ→XYZ</code>).</p>
         </div>
-        <div>
-          <div class="code-head"><span>Zero-Download Cloud Query (Hugging Face Parquet)</span><span>DuckDB SQL</span></div>
-<pre>SELECT ticker, cik, entity_name, key_form, filing_date
-FROM 'hf://datasets/automorphic-research/us-pit-sec-evidence/us_sec_evidence.parquet'
-WHERE case_type = 'ticker_reuse_clash'
-ORDER BY ticker, filing_date;</pre>
+        <div class="card">
+          <h3>2. Survivorship &amp; Exact-Date Recall</h3>
+          <p>Flags survivor-only panels against 9 SEC Form <code>25-NSE</code> termination sentinels. When a non-empty PIT reference universe is provided, checks exact <code>(as_of_date, ticker)</code> membership; empty reference tables abstain fail-closed.</p>
+        </div>
+        <div class="card">
+          <h3>3. Bi-Temporal &amp; Policy Lag Guardrail</h3>
+          <p>Catches direct look-ahead (<code>signal_time &lt; available_at</code> or <code>&lt; filing_accepted_at</code>), unversioned restatement collisions, and configurable <code>+5m</code> policy propagation buffers; abstains on missing/date-only/naive timestamps or missing keys.</p>
+        </div>
+        <div class="card">
+          <h3>4. Stdlib Read-Only MCP Server</h3>
+          <p>JSON-RPC 2.0 over stdio (package runtime depends on <code>pandas</code>). Makes no outbound calls itself and redacts raw payload samples; note that structured audit JSON is returned to the connected AI host/client.</p>
         </div>
       </div>
     </section>
 
     <section id="evidence">
-      <div class="sec-label">Primary-Source Empirical Proof</div>
-      <h2>The <code>BBBY</code> Double-Trap (Live SEC EDGAR Evidence)</h2>
+      <div class="sec-label">Curated Primary-Source SEC EDGAR Evidence</div>
+      <h2>The <code>BBBY</code> Double-Trap (Verifiable SEC Filings)</h2>
       <p class="sec-desc">
-        Rebuilt exclusively from official <code>data.sec.gov</code> submissions JSON with SHA-256 verification.
-        Static snapshots of current ticker maps fail completely when an issuer bankrupts, a second registrant adopts the same ticker, and later renames again.
+        Our 18-card evidence manifest pairs curated U.S. corporate-history cases with live <code>data.sec.gov</code> submissions metadata (SHA-256 verified, not automated full-universe ticker discovery).
+        Static snapshots of current ticker lists fail when an issuer bankrupts, a second registrant adopts the ticker, and then renames again.
       </p>
 
       <div class="table-wrap">
@@ -348,27 +397,30 @@ ORDER BY ticker, filing_date;</pre>
             <tr>
               <th>Ticker</th>
               <th>Legal Registrant (CIK)</th>
-              <th>Role &amp; Corporate Trail</th>
-              <th>SEC Anchor</th>
+              <th>Documented Corporate Trail</th>
+              <th>Primary SEC Filing</th>
             </tr>
           </thead>
           <tbody>
             <tr>
               <td><code>BBBY</code></td>
               <td><code>0000886158</code><br/>20230930-DK-Butterfly-1, Inc.</td>
-              <td>Predecessor Bed Bath &amp; Beyond Inc. (1995–2023) — deregistered following bankruptcy.</td>
+              <td>Legacy Bed Bath &amp; Beyond Inc. (1995–2023) — Form 25-NSE deregistration after bankruptcy (<code>exchange_last_trading_date</code> honestly marked <code>unknown</code>).</td>
               <td><a href="https://www.sec.gov/Archives/edgar/data/886158/000135445723000478/xslF25X02/primary_doc.xml" target="_blank" rel="noopener">Form 25-NSE · 2023-07-10</a></td>
             </tr>
             <tr>
               <td><code>BBBY</code> → <code>NXH</code></td>
               <td><code>0001130713</code><br/>NEIGHBORHOOD INTELLIGENCE, INC.</td>
-              <td>Separate registrant (Overstock → Beyond → Bed Bath &amp; Beyond 2025–2026 → renamed again to <code>NXH</code> Aug 2026).</td>
-              <td><a href="https://www.sec.gov/Archives/edgar/data/1130713/000114036125032363/ef20054350_8k.htm" target="_blank" rel="noopener">Form 8-K (Item 5.03) · 2025-08-22</a></td>
+              <td>Separate registrant (formerly Overstock / Beyond): corporate rename <code>2025-08-18</code>, Item 5.03 8-K filed <code>2025-08-22</code> with expected <code>2025-08-29</code> ticker switch to <code>BBBY</code>; later renamed to <code>NXH</code> in 2026.</td>
+              <td>
+                <a href="https://www.sec.gov/Archives/edgar/data/1130713/000114036125032363/ef20054350_8k.htm" target="_blank" rel="noopener">8-K (Item 5.03) · 2025-08-22</a><br/>
+                <a href="https://www.sec.gov/Archives/edgar/data/1130713/000162828026071119/nxh-20260930.htm" target="_blank" rel="noopener">10-Q (BBBY → NXH) · 2026</a>
+              </td>
             </tr>
             <tr>
               <td><code>DELL</code></td>
               <td><code>0000826083</code> vs <code>0001571996</code></td>
-              <td>Pre-LBO Dell Inc. (<code>25-NSE</code> 2013-10-29) vs. Dell Technologies Inc. (<code>8-A12B</code> 2018-12-26).</td>
+              <td>Pre-LBO Dell Inc. (<code>25-NSE</code> 2013-10-29) vs. Dell Technologies Inc. Class C listing (<code>8-A12B</code> 2018-12-26).</td>
               <td><a href="https://github.com/automorphic-research/pit-spine-us/blob/main/datasets/us_sec_evidence.csv" target="_blank" rel="noopener">Verified in manifest.json</a></td>
             </tr>
             <tr>
@@ -382,65 +434,117 @@ ORDER BY ticker, filing_date;</pre>
       </div>
     </section>
 
+    <section id="founder">
+      <div class="sec-label">Creator &amp; Maintainer</div>
+      <h2>Who Builds Automorphic Research</h2>
+      <div class="founder-card">
+        <div>
+          <div class="founder-header">
+            <span class="founder-handle">alex10change</span>
+            <span class="founder-role">Founder · Automorphic Research（创始人 · 得一研究）</span>
+          </div>
+          <p class="founder-bio">
+            Maintains Automorphic Research's open-source SEC EDGAR data verification tools, primary-source provenance manifests,
+            releases, and reproducible methodology reports.
+          </p>
+          <p class="founder-bio">
+            <strong>Collaboration Focus (Quantitative Research / 量化研究):</strong>
+            Welcoming both <strong>institutional teams and independent researchers</strong> to connect on quantitative research,
+            point-in-time data integrity, historical identifier mapping, SEC filing lineage, and CI verification workflows.
+            Open a public GitHub Issue for verifiable data counterexamples, or reach out directly by email.
+          </p>
+        </div>
+        <div class="founder-links">
+          <a href="https://github.com/alex10change" target="_blank" rel="noopener">GitHub: @alex10change</a>
+          <a href="https://github.com/automorphic-research/pit-spine-us/releases" target="_blank" rel="noopener">Signed Releases</a>
+          <a href="https://github.com/automorphic-research/pit-spine-us/issues" target="_blank" rel="noopener">Public Counterexamples</a>
+          <a href="mailto:automorphic.ops@gmail.com">automorphic.ops@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="revisions">
+      <div class="sec-label">Companion Preview Dataset · Heuristic Screening Ledger</div>
+      <h2><code>automorphic-revisions</code> (<code>accounting-revisions-us</code> v0.1.0-preview)</h2>
+      <p class="sec-desc">
+        An experimental open-source SEC XBRL <strong>comparative-change &amp; filing red-flag ledger</strong> compiled from public SEC EDGAR bulk snapshots
+        (<code>15,854</code> filtered CIKs with ≥1 matching record: <code>11,088</code> with comparative-change rows and <code>4,766</code> red-flags-only; <code>17.7 MB</code> Parquet on Hugging Face).
+        <strong>Important preview caveat:</strong> the current <code>v0.1.0</code> snapshot is <strong>not yet PIT-ready for direct backtest ingestion</strong>—unamended comparative changes mix true error corrections with legitimate ASC 205-20 discontinued-operations reclassifications (e.g., GE Vernova / GE HealthCare spin-offs), and some rows carry <code>filing_date_only</code> timestamps. See the repository README and Report for full audited caveats.
+      </p>
+      <div class="badge-row">
+        <span class="pill pill-amber">v0.1.0-preview · Not Yet PIT-Ready</span>
+        <span class="pill">15,854 Filtered CIKs · 270,764 Rows</span>
+        <span class="pill">143,990 Flag Rows (140,079 Accessions)</span>
+        <a class="pill" href="https://github.com/automorphic-research/accounting-revisions-us" target="_blank" rel="noopener">Read Full Caveats &amp; Code</a>
+      </div>
+      <div class="code-head"><span>Query Preview Snapshot Remotely (Requires DuckDB <code>httpfs</code>; Local Parquet Fallback on HF)</span><span>DuckDB SQL</span></div>
+<pre>-- Example: inspect GE (CIK 0000040545) as an ASC 205-20 spin-off reclassification negative control
+SELECT cik, ticker, period_end, first_filed_date, revised_filed_date,
+       canonical_metric, first_value, revised_value, revision_type
+FROM 'hf://datasets/automorphic-research/us-accounting-revisions-pit/xbrl_silent_revisions.parquet'
+WHERE cik = '0000040545' AND canonical_metric = 'revenue'
+ORDER BY revised_filed_date DESC LIMIT 10;</pre>
+    </section>
+
     <section id="invariants">
-      <div class="sec-label">Mathematical &amp; Engineering Ethos</div>
+      <div class="sec-label">Engineering Ethos</div>
       <h2>Four Foundational Invariants</h2>
       <p class="sec-desc">
-        Named after <em>automorphic forms</em> — structures that remain invariant under nonlinear symmetry transformations — and <em>cuspidal</em> forms that strip away trivial drift so only genuine orthogonal signal survives.
+        Named after <em>automorphic forms</em> — structures that remain invariant under nonlinear symmetry transformations — and <em>cuspidal</em> forms that strip away trivial drift so only genuine orthogonal structure survives.
       </p>
       <div class="grid-4">
         <div class="card">
           <h3>01 · Strict Causality</h3>
-          <p>Every historical feature must respect explicit <code>as_of</code> / <code>available_at</code> and realistic dissemination lags.</p>
+          <p>Every historical feature must respect explicit UTC <code>available_at</code> timestamps and realistic dissemination buffers.</p>
         </div>
         <div class="card">
           <h3>02 · Fail-Closed Abstention</h3>
-          <p>Ambiguous provenance returns <code>ABSTAIN</code> (exit code 2), never a silent green light.</p>
+          <p>Missing, empty, or ambiguous provenance returns <code>ABSTAIN</code> (exit code 2), never a silent green light.</p>
         </div>
         <div class="card">
           <h3>03 · Clean-Room Provenance</h3>
-          <p>Zero redistribution of commercial exchange feeds; every public artifact is reproducible from primary public sources with LF SHA-256 manifests.</p>
+          <p>No redistribution of commercial exchange feeds; public artifacts are reproducible from official public sources with SHA-256 manifests.</p>
         </div>
         <div class="card">
           <h3>04 · Honest Boundaries</h3>
-          <p>Unknown exchange last trading dates are explicitly labeled <code>unknown</code>; limitations are stated in code and reports.</p>
+          <p>Unknown dates are labeled <code>unknown</code>; preview caveats, skipped checks, and negative controls are documented openly.</p>
         </div>
       </div>
     </section>
 
     <section id="contact" style="border-bottom: none;">
       <div class="sec-label">Open Collaboration &amp; Governance</div>
-      <h2>Research Fellows, Institutional Data Audits &amp; Regulatory Boundary</h2>
+      <h2>Open-Source Research &amp; Engineering Collaboration</h2>
       <div class="grid-2" style="margin-bottom: 22px;">
         <div class="card">
-          <h3>Contributing Fellows &amp; Bug Reports</h3>
+          <h3>Public Counterexamples &amp; Contributions</h3>
           <p>
-            Submit new SEC-verified ticker reuse cases, edge-case corporate actions, or reproducible falsification notebooks directly via
+            Submit new SEC-verified ticker reuse cases, historical identifier edge cases, or reproducible data-integrity tests via
             <a href="https://github.com/automorphic-research/pit-spine-us/issues" target="_blank" rel="noopener">GitHub Issues</a> or
             <a href="https://github.com/automorphic-research/pit-spine-us/discussions" target="_blank" rel="noopener">Discussions</a>.
           </p>
         </div>
         <div class="card">
-          <h3>Research &amp; Security Contact</h3>
+          <h3>Quantitative Research &amp; Security Contact</h3>
           <p>
-            Institutional data-engineering collaboration, research inquiries, and responsible security disclosures:<br/>
+            Open-source quantitative research exchange (institutions and individuals welcome), data-engineering collaboration, and responsible security disclosures:<br/>
             <a href="mailto:automorphic.ops@gmail.com"><code>automorphic.ops@gmail.com</code></a>
           </p>
         </div>
       </div>
 
       <div class="gov-box">
-        <strong>Governance &amp; Regulatory Boundary:</strong> Automorphic Research (得一研究) publishes open-source software,
-        public-domain data provenance indices, and objective methodological research exclusively.
+        <strong>Governance &amp; Scope Boundary:</strong> Automorphic Research (得一研究) publishes open-source software,
+        curated public regulatory metadata indices, and objective methodological research exclusively.
         Nothing on this site or in any affiliated repository constitutes investment advice, a securities recommendation,
-        a fund rating, or an offer or solicitation to manage assets or raise capital in Hong Kong or any other jurisdiction.
+        portfolio management, a fund rating, or an offer or solicitation to manage assets or raise capital in Hong Kong or any other jurisdiction.
       </div>
     </section>
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div>© 2026 Automorphic Research (得一研究) · Hong Kong · Code MIT / Data CC BY 4.0</div>
+      <div>© 2026 Automorphic Research (得一研究) · Founded by <a href="https://github.com/alex10change" target="_blank" rel="noopener">alex10change</a> · Code MIT / Compilation CC BY 4.0</div>
       <div>
         <a href="https://github.com/automorphic-research" target="_blank" rel="noopener">GitHub</a> ·
         <a href="https://huggingface.co/automorphic-research" target="_blank" rel="noopener">Hugging Face</a> ·
