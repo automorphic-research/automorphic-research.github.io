@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9 月非农的三个答案 · Daily Essence 002</title><style>body{background:#f8f6ef;color:#25241f;font:17px/1.8 system-ui;max-width:850px;margin:5vh auto;padding:0 6%}a{color:#883d24;text-underline-offset:5px}header,footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font:14px/2 monospace;border-block:1px solid #bdb7ab;padding:12px 0}h1,h2{font:normal clamp(34px,6vw,64px)/1.24 Georgia,SimSun,serif}h2{font-size:clamp(25px,4vw,36px);margin:10px 0}section{padding:28px 0;border-top:1px solid #bdb7ab}small{color:#854127;letter-spacing:.07em}summary{cursor:pointer}aside{padding:18px;background:#ece7da}details{margin:14px 0}p{max-width:70ch}h2{margin-top:40px;border-top:1px solid #afa89b;padding-top:20px}p{overflow-wrap:anywhere}</style><header><a href="./">Automorphic Research</a><a href="https://github.com/automorphic-research/daily-essence">GitHub ↗</a></header><h1>9 月非农新增多少？三个答案都曾正确</h1>
+<p>每日精华 · 002　/　2026 年 12 月 15 日　/　美国市场</p>
+<p><b>+2.9 万 → +6.0 万 → +0.3 万。</b> 这三个数字描述的都是美国 2026 年 9 月非农就业人数的月度变化。变的是研究者拿到报告的日期。</p>
+<p>假设一份筛选表只保留新增岗位超过 5 万的月份。10 月看，9 月落选。11 月看，9 月入选。12 月再看，它又落选了。今天下载的历史序列，可能让你完全看不到中间那次入选。</p><aside><b>你的筛选表会选中哪个版本？</b><p>新增岗位严格超过 <output id="v">5</output> 万才入选</p><input aria-label="新增岗位门槛（万人）" style="width:100%;accent-color:#904123" type="range" min="0" max="7" step="0.1" value="5"><div aria-live="polite" id="rows"></div><a href="payroll-vintages.csv" download>下载三版 CSV ↓</a></aside>
+<script>const slider=document.querySelector('input');function show(){document.querySelector('#v').textContent=slider.value;document.querySelector('#rows').innerHTML=[29,60,3].map((n,i)=>'<p>'+['10.02','11.06','12.04'][i]+'　+'+(n/10).toFixed(1)+' 万　'+(n>Math.round(slider.value*10)?'<b>入选 ✓</b>':'落选')+'</p>').join('')}slider.oninput=show;show()</script>
+<h2>01　新闻核对 · 7.8 万从哪里来？</h2>
+<p>美国劳工统计局（BLS）在 12 月 4 日发布的就业报告中，把 9 月新增下调 5.7 万，把 10 月新增从 16.5 万下调至 14.4 万。两月合计下调 7.8 万。11 月当月变动是 −0.6 万，BLS 将其描述为基本持平。不能把对前两个月的修订写成 11 月流失的岗位。</p>
+<p>三份公告均在美东时间 08:30 发布。按下列次序核对同一个月份：</p>
+<p><a href="https://www.bls.gov/news.release/archives/empsit_10022026.htm">10 月 2 日 · 9 月报告</a> · 摘要首段，初值 +29,000。</p>
+<p><a href="https://www.bls.gov/news.release/archives/empsit_11062026.htm">11 月 6 日 · 10 月报告</a> · 企业调查末段，9 月上修 31,000 至 +60,000。</p>
+<p><a href="https://www.bls.gov/news.release/archives/empsit_12042026.htm">12 月 4 日 · 11 月报告</a> · 摘要及企业调查末段，9 月下修 57,000 至 +3,000。BLS 提到补报和季调重算，未拆分两者各自的贡献。</p>
+<p><b>市场映射</b>　下修可能令市场重新评估未来几个月的政策利率路径。要检查这一解释，先看公告前后短端利率预期是否下降。若持平或上升，就缺少这条路径的直接支持。工资、失业率和新增岗位同时公布，即使利率下降也不能单独归因给修订。本期未核验盘中价格。</p>
+<h2>02　论文复核 · 同一段历史能差多少？</h2>
+<p>Croushore 与 Stark 在 2001 年发表于 Journal of Econometrics 的研究中，对比了美国实际企业固定投资在 1989 年第四季度至 1994 年第四季度的年化平均增速。采用 1995 年版数据是 5.7%，换成 1999 年版则是 2.7%，相差 3.0 个百分点。</p>
+<p><a href="https://bfi.uchicago.edu/wp-content/uploads/1.pdf#page=7">论文原文 · 第 117 页表 2</a> · 找到 Real business fixed investment 下的 89Q4 to 94Q4 一行，横读最后两列。它比较的是历史统计版本，不能据此估算本次非农修订的概率，也没有给出本期筛选规则的成本后收益。</p>
+<h2>03　宏观跟踪 · 下月回来核对哪一项？</h2>
+<p><b>下一次检查定在 2027 年 1 月 8 日美东时间 08:30</b>，以 BLS 最新日程为准。保留 11 月首报 −6,000 作为基线。新值若大于零，方向反转；等于零记为持平；仍为负则未反转。没有可核实的修订时保留未决。发布时间见 12 月 4 日报告末尾的下期预告。</p>
+<h2>把这道题带回自己的数据</h2>
+<p><a href="https://github.com/automorphic-research/daily-essence">Daily Essence</a> · 下载<a href="payroll-vintages.csv">本期 CSV</a>，保留三个版本，按截止时刻筛选。</p>
+<p><a href="https://github.com/automorphic-research/pit-spine-us">Automorphic PIT</a> · 运行 <code>automorphic-pit demo</code>，看只有日期时为何需要暂缓判断。它不会替你重建非农历史版本。</p>
+<p><a href="https://github.com/automorphic-research/accounting-revisions-us">Accounting Revisions</a> · 用 GE 案例比较财报重分类与错误更正。预览快照含未来信息，只供追查原文。</p>
+<p>如果某个工具值得留到下次研究，欢迎在对应 GitHub 仓库点 Star。也可以<a href="https://github.com/automorphic-research/daily-essence/issues">提交可复核的修订案例</a>。</p>
+<p>截至 2026-12-15 02:37 UTC 的专题回顾。5 万是为展示版本差异而事后选择的阈值，未做交易检验。官方发布时间不代表本地首次收到时间。AI 辅助整理，未经独立全文审校。原创文字 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，第三方来源另计。</p><footer><a href="./">全部期刊</a><a href="001.html">上一期</a></footer></html>
