@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>每日精华 003 · 一个星号改变了什么？</title><meta property="og:image" content="https://automorphic-research.github.io/daily-essence/003.png"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="US retail sales rose 0.2%. Is the direction statistically clear? Try the confidence interval calculator."><style>
+body{margin:4vh auto;max-width:800px;padding:0 5%;background:#f8f6ef;color:#292721;font:17px/1.85 system-ui}header,footer{border-block:1px solid #bdb7ab;padding:12px 0;font-size:14px}a{color:#884421;text-underline-offset:4px}h1,h2{font:normal clamp(32px,5vw,54px)/1.35 Georgia,SimSun,serif}h2{font-size:26px;border-top:1px solid #bdb7ab;padding-top:24px;margin-top:36px}small{color:#824323}aside{background:#ece7db;padding:22px;border-radius:8px}input,button{font:inherit;width:85px;padding:5px;border:1px solid #aaa;border-radius:5px}label{display:inline-block;margin:6px}button{background:#282824;color:white;cursor:pointer;width:auto;padding:6px 12px}output{display:block;font:bold 25px/1.6 Georgia,serif}#scale{height:32px;position:relative;margin:20px 0;background:linear-gradient(90deg,transparent 49.8%,#433 49.8% 50.2%, transparent 50.2%)}#bar{position:absolute;top:11px;height:10px;background:#ad512dad}#scale:after{content:"0";position:absolute;top:24px;left:49%;font:13px monospace}summary{cursor:pointer}footer{margin-top:28px}</style>
+<header><a href="./">每日精华</a>　/　DAILY ESSENCE　/　003　 ·　2026.12.16　 ·　美国零售销售 · 盘前版</header>
+<h1>美国零售销售涨了 0.2%<br>为什么还要看那个星号？</h1>
+<p>如果你给一张研究表写下“环比大于零就标记增长”，美国 10 月零售和餐饮服务销售会亮绿灯。可在原始公告上，<b>+0.2% 旁边还有一个星号。</b> 它提醒读者，抽样误差足以让这次涨跌的方向无法确定。</p>
+<p>12 月 16 日晚北京时间 21:30，美国人口普查局计划公布 11 月初值，同时更新 10 月数据。截稿时尚未公布。先用上期数据试一下，看看你的规则会不会改变。</p>
+<aside><small>交互实验　/　默认使用 10 月初值</small><br>
+<label>环比 % <input type="number" id="x" value="0.2" step="0.1" min="-20" max="20"></label>
+<label>± 误差（百分点）<input type="number" id="m" value="0.4" min="0" max="20" step="0.1"></label>
+<button id="reset">还原初值</button><div id="scale"><div id="bar"></div></div><div aria-live="polite"><output id="out"></output><span id="verdict"></span></div>
+<p><small>横轴以零为中心自动缩放。区间取点估计加减公告的 90% 抽样误差幅度，按一位小数演示。自行输入仅作模拟，边界以官方脚注为准。</small></p></aside>
+<script>
+const $=id=>document.getElementById(id);
+function calc(){const x=$('x'),m=$('m'),a=Math.round(x.valueAsNumber*10),b=Math.round(m.valueAsNumber*10),l=a-b,h=a+b,r=Math.max(1,Math.abs(l),Math.abs(h))*1.12;
+const ok=x.checkValidity()&&m.checkValidity()&&Number.isFinite(a+b);
+$('bar').style.cssText=ok?'left:'+(50+50*l/r)+'%;width:'+100*b/r+'%;min-width:2px':'display:none';
+const fmt=n=>(n>0?'+':'')+(n/10).toFixed(1)+'%';
+$('out').textContent=ok?fmt(l)+' 至 '+fmt(h):'请检查输入';
+$('verdict').textContent=!ok?'请输入一位小数，误差幅度不能为负。':l>0?'区间全在零以上，支持增长。':h<0?'区间全在零以下，支持下降。':'区间包含零，涨跌方向未定。不能据此断言销售没有变化。'}
+$('reset').onclick=()=>{$('x').value='0.2';$('m').value='0.4';calc()};document.oninput=calc;calc()</script>
+<h2>01　新闻核对 · 12 月 16 日晚有两个数字要记</h2>
+<p>11 月 17 日发布的 10 月首报为 7,482 亿美元，环比 +0.2% ±0.4 个百分点，同比 +6.8% ±0.5 个百分点。环比的区间跨零，同比的区间为 +6.3% 至 +7.3%。同一份报告，对两种时间跨度给出了不同强度的证据。</p>
+<p>12 月 16 日晚先抄下 11 月环比和误差幅度，再另存 10 月修订值。若 11 月销售额不变而 10 月基数下修，11 月环比就会被抬高。只保存最新表格，之后便很难还原此前的判断。</p>
+<p><a href="https://www.census.gov/retail/marts/www/marts_current.pdf?release=20261117">美国人口普查局 CB26-181，第 1 页及第 3 页</a> · 滚动文件，核对编号与日期。<a href="https://www.census.gov/economic-indicators/calendar-listview-2026.html">官方发布日历</a> · 12 月 16 日 08:30 EST。</p>
+<h2>02　论文复核 · 能否预估修订？</h2>
+<p>B. Dianne Pauls 在美联储 1987 年讨论稿中，把多次零售销售估计放入同一个模型，考虑样本轮换与日历效应，再用卡尔曼滤波结合模型预测和首报。作者报告均方误差下降约三分之一。</p>
+<p>这个数字衡量估计误差，不能当成交易收益。要检验今天是否仍有效，可以逐月冻结当时可见的输入，用“首报原样保留”作基准，统一以下次公布的修订值评分。如果样本外均方误差未降低，就没有证据支持多加这一层模型。本期未独立复现。</p>
+<a href="https://www.federalreserve.gov/pubs/ifdp/1987/318/default.htm">Pauls · IFDP 318 · 论文摘要与全文</a>
+<h2>03　宏观观察 · 消费真的在加速吗？</h2>
+<p>这组数据经过季节调整，却没有剔除价格变化。名义销售增长可能来自单价上升。若增长集中在汽油站，而剔除汽油站后销售走弱，就要重新评估“需求普遍增强”的解释。也不宜直接用总体 CPI 去减零售销售增速，两者覆盖范围不同。</p>
+<p>若需求强于市场事前预期，短端利率预期可能上修。复核时观察公告前后短端利率变化，并排查同刻发布的其他消息。若短端没有上行，就不能用这条路径解释当天行情。抽样误差区间不衡量市场预期差。</p>
+<p><b>下次回访</b>　<a href="https://www.census.gov/retail/release_schedule.html">2027 年 1 月 15 日</a>对照 11 月初值和下一版，记录方向是否改变。抽样误差和后续修订分别记录。</p>
+<h2>把检查带回你的研究</h2>
+<p>需要哪一种检查，就在对应的 GitHub 仓库点 Star，方便下次找到它。</p>
+<p><a href="https://github.com/automorphic-research/daily-essence">Daily Essence ↗</a>　<a href="https://automorphic-research.github.io/daily-essence/002.html">试试非农修订实验</a>，对照同一月份的三次公告。</p>
+<p><a href="https://github.com/automorphic-research/pit-spine-us">Automorphic PIT ↗</a>　运行 <code>automorphic-pit demo</code>，看看缺失盘中时间为何需要暂缓判断。</p>
+<p><a href="https://github.com/automorphic-research/accounting-revisions-us">Accounting Revisions ↗</a>　查阅 GE 案例，了解财报比较期重分类。该工具面向 SEC 申报，预览数据含未来信息，不可直接用于回测。</p>
+<footer>Automorphic Research · 资料截至北京时间 2026-12-16 15:11。盘前专题，未纳入当晚实际值。AI 辅助整理，未经独立全文审校。仅供研究。</footer></html>
