@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Daily Essence · 每日精华</title>
+<link>https://automorphic-research.github.io/daily-essence/</link>
+<atom:link href="https://automorphic-research.github.io/daily-essence/feed.xml" rel="self" type="application/rss+xml" />
+<description>Automorphic Research 每日精华（Daily Essence）：用一手来源、基线和可推翻的条件核对宏观与市场数据。收录 001–004 与 FOMC 互动时间轴。</description>
+<language>zh-cn</language>
+<lastBuildDate>Thu, 17 Dec 2026 00:00:00 +0800</lastBuildDate>
+<item>
+<title>美国零售及餐饮服务销售月度初值 · 2026 年 11 月</title>
+<link>https://automorphic-research.github.io/daily-essence/004.html</link>
+<guid isPermaLink="true">https://automorphic-research.github.io/daily-essence/004.html</guid>
+<pubDate>Thu, 17 Dec 2026 00:00:00 +0800</pubDate>
+<description>11 月环比 0.0%，10 月从 +0.2% 修订为 +0.3%。对照美国人口普查局 CB26-181 与 CB26-203 两次公告及 90% 抽样误差区间。</description>
+</item>
+<item>
+<title>美国零售销售涨了 0.2% 为什么还要看那个星号？</title>
+<link>https://automorphic-research.github.io/daily-essence/003.html</link>
+<guid isPermaLink="true">https://automorphic-research.github.io/daily-essence/003.html</guid>
+<pubDate>Wed, 16 Dec 2026 00:00:00 +0800</pubDate>
+<description>美国 10 月零售销售环比 +0.2%，但 90% 抽样误差区间跨零。输入公告中的抽样误差，检验涨跌方向。</description>
+</item>
+<item>
+<title>9 月非农新增多少？三个答案都曾正确</title>
+<link>https://automorphic-research.github.io/daily-essence/002.html</link>
+<guid isPermaLink="true">https://automorphic-research.github.io/daily-essence/002.html</guid>
+<pubDate>Tue, 15 Dec 2026 00:00:00 +0800</pubDate>
+<description>+2.9 万 → +6.0 万 → +0.3 万。这三个数字描述的都是美国 2026 年 9 月非农就业人数的月度变化。变的是研究者拿到报告的日期。</description>
+</item>
+<item>
+<title>加息在前，CPI 在后</title>
+<link>https://automorphic-research.github.io/daily-essence/001.html</link>
+<guid isPermaLink="true">https://automorphic-research.github.io/daily-essence/001.html</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
+<description>11 月的通胀数据，能用来解释 12 月 9 日的加息吗？两份公告相隔 18 小时 30 分钟。</description>
+</item>
+<item>
+<title>九月的會議，十月的證據</title>
+<link>https://automorphic-research.github.io/daily-essence/fomc.html</link>
+<guid isPermaLink="true">https://automorphic-research.github.io/daily-essence/fomc.html</guid>
+<pubDate>Mon, 14 Dec 2026 00:00:00 +0800</pubDate>
+<description>切換三個發布時間，看同一次會議的決定和紀要何時分別進入公開記錄。</description>
+</item>
+</channel>
+</rss>
