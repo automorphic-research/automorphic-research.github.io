@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-Hans"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="把两条回测的波动率设成同一个数，看夏普比率的排名会不会翻转。"><link rel="canonical" href="https://automorphic-research.github.io/daily-essence/010.html"><link rel="alternate" type="application/rss+xml" title="Daily Essence · 每日精华" href="https://automorphic-research.github.io/daily-essence/feed.xml"><meta property="og:type" content="article"><meta property="og:site_name" content="Automorphic Research"><meta property="og:locale" content="zh_CN"><meta property="article:published_time" content="2026-12-24T11:34:36+08:00"><meta property="og:title" content="Daily Essence 010 · 年化收益少了，夏普比率为什么反而更高？"><meta property="og:description" content="把两条回测的波动率设成同一个数，看夏普比率的排名会不会翻转。"><meta property="og:url" content="https://automorphic-research.github.io/daily-essence/010.html"><meta property="og:image" content="https://automorphic-research.github.io/assets/avatar-512.png"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Daily Essence 010 · 年化收益少了，夏普比率为什么反而更高？"><meta name="twitter:description" content="把两条回测的波动率设成同一个数，看夏普比率的排名会不会翻转。"><meta name="twitter:image" content="https://automorphic-research.github.io/assets/avatar-512.png"><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"年化收益少了，夏普比率为什么反而更高？","description":"把两条回测的波动率设成同一个数，看夏普比率的排名会不会翻转。","datePublished":"2026-12-24T11:34:36+08:00","inLanguage":"zh-Hans","url":"https://automorphic-research.github.io/daily-essence/010.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://automorphic-research.github.io/daily-essence/010.html"},"author":{"@type":"Organization","name":"Automorphic Research","url":"https://automorphic-research.github.io/"},"publisher":{"@type":"Organization","name":"Automorphic Research","url":"https://automorphic-research.github.io/","logo":{"@type":"ImageObject","url":"https://automorphic-research.github.io/assets/avatar-512.png"}},"isPartOf":{"@type":"Blog","name":"每日精华 · Daily Essence","url":"https://automorphic-research.github.io/daily-essence/"}}</script><title>010 · 年化收益少了，夏普比率为什么反而更高？｜每日精华</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf8f1;color:#162e30;font:18px/1.85 "Microsoft YaHei",sans-serif}main{max-width:850px;padding:40px 34px 100px;margin:auto}header{display:flex;justify-content:space-between;align-items:center;color:#135f58;border-top:5px solid;padding:12px 0;font:bold 13px/1.6 Georgia,serif;letter-spacing:1px}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px}h1,h2,h3{line-height:1.4;text-wrap:balance}h1,h2{font-family:Georgia,"Songti SC",SimSun,serif}h1{font-size:clamp(34px,6vw,56px);margin:44px 0 8px;letter-spacing:-1px}h1+p{font-size:15px;color:#506663;margin:0}h1+p+p{font: bold 1.24em/1.7 Georgia,SimSun,serif;border-left:4px solid #b65332;padding:5px 0 5px 18px}h2{border-top:2px solid #246c61;margin-top:55px;padding-top:20px;font-size:1.65em}h3{font-size:1.2em;margin:36px 0 12px;color:#944125}a{color:#096559;text-underline-offset:4px}li{margin:16px 0}ul{padding-left:22px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.9em;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #bad0c9;padding:10px 8px}th{background:#194d4a;color:white}tr:last-child{font-weight:bold}#s4~.scroll table{min-width:610px}#s4~.scroll tr:last-child{font-weight:normal}#s4~.scroll td:last-child{white-space:nowrap}section{padding:22px;background:#e2eee7;margin-top:20px;border-radius:8px}button{border:1px solid #18564d;background:white;border-radius:5px;padding:9px 13px;font:inherit;font-size:16px;cursor:pointer;color:#12483f}button[aria-pressed=true]{background:#145f53;color:white}.choices{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}output{font-variant-numeric:tabular-nums}summary{cursor:pointer;color:#155a51;font-weight:bold;padding:12px 0}hr{margin-top:40px;border:0;border-top:1px solid #63827a}
+@media(max-width:580px){main{padding:20px 16px 60px}body{font-size:16px}h1{font-size:32px}h2{font-size:1.38em}td,th{padding:7px 3px}section{padding:13px}button{padding:7px 8px;font-size:14px}nav{gap:12px}header{font-size:11px}#s4~.scroll table{min-width:0}#s4~.scroll thead{display:none}#s4~.scroll td{display:block;border:none}#s4~.scroll td:first-child{font-weight:bold;background:#e2eee7}#s4~.scroll td:nth-child(2):before{content:"观察 · "}#s4~.scroll td:nth-child(3):before{content:"反证 · "}#s4~.scroll td:last-child:before{content:"2027 复查 · "}}
+@media print{nav,section{display:none}main{padding:0}body{font-size:11pt;background:white}h2,h3{break-after:avoid}tr{break-inside:avoid}.scroll{overflow:visible}details>*{display:block}th{color:#123b35;background:#dcebe6}}
+</style><main><header><span>AUTOMORPHIC RESEARCH</span><span>DAILY ESSENCE / 010</span></header><nav><a href="#s1">一分钟挑战</a><a href="#s2">十篇论文</a><a href="#s3">五则新闻</a><a href="#s4">复查日历</a></nav><h1>年化收益少了，<wbr>夏普比率为什么反而更高？</h1>
+<p>每日精华 010 · 2026 年 12 月 24 日 · 研究与市场</p>
+<p><strong>一言总览</strong>　同一段回测里，加入暂停规则后，策略年化收益少了 2.24 个百分点，年化波动率却少了 6.95 个百分点。只看夏普比率，会错过这笔交换。</p>
+<p>截至北京时间 2026 年 12 月 24 日 11:30。新闻回看 12 月 17–23 日。下文的研究结果来自论文，反证条件和复查日由本刊提出。回测不代表可实现的投资收益。</p>
+<h2 id="s1">01　先选一列，再给策略排名</h2>
+<p>假设你在核对一页回测报告。作者说新规则改善了表现。先盖住最后一列，问自己想比较什么：每年平均赚多少，还是每承担一单位波动换来多少平均收益？</p>
+<p><a href="https://arxiv.org/pdf/2612.35567v1">Dou 等，表 5 与第 3.2 节</a> 研究中国国航 A 股和 H 股之间的价差。基准规则持续运行，自适应规则监测价差回归常态的速度，回归变弱时调整参与程度。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>规则</th>
+<th style="text-align: right;">年化收益</th>
+<th style="text-align: right;">年化波动率</th>
+<th style="text-align: right;">夏普比率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准</td>
+<td style="text-align: right;">42.13%</td>
+<td style="text-align: right;">51.33%</td>
+<td style="text-align: right;">0.821</td>
+</tr>
+<tr>
+<td>自适应</td>
+<td style="text-align: right;">39.89%</td>
+<td style="text-align: right;">44.38%</td>
+<td style="text-align: right;">0.899</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>一分钟挑战</strong>　作者把无风险利率设为零。用年化收益除以年化波动率，哪一组更高？再做一个假设，只把自适应规则的波动率换回基准值，保留其收益。排名会翻转吗？</p>
+<section><strong>切换回测口径，复算夏普比率</strong><div class="choices"><button data-i="0">基准</button><button data-i="1">自适应</button><button data-i="2">固定波动率</button></div><output aria-live="polite">点选一项，看看哪个数字改变了排名。</output></section>
+
+<details><summary>展开纸笔复核</summary><p><strong>纸笔复核</strong>　42.13 ÷ 51.33 ≈ 0.821，39.89 ÷ 44.38 ≈ 0.899。固定分母后，39.89 ÷ 51.33 ≈ 0.777，低于基准。第三个数字只用于拆解比率，不能代表另一条可交易的路径。</p>
+<p>这里用日收益算术均值乘 252，空仓日收益为零。若把它读成年复合增长率，或把空仓日从序列里删掉，就已经改了题。更高的比率也没有抹掉亏损，自适应版本的最大回撤仍达 45.48%。</p>
+</details><p><strong>留下可以复查的答案</strong>　到 <a href="https://github.com/automorphic-research/daily-essence/issues">每日精华问题页</a> 留下「010 / 比率 / 我改了哪一项」。若复现时遇到日期对不上，可在 <a href="https://github.com/automorphic-research/macro-clock-us/issues">Macro Clock 反馈页</a> 附公开序列、发布时间和预期版本。工具只核对时点，不计算夏普比率。无需上传账户信息。</p>
+<h2 id="s2">02　十篇论文，三道复核题</h2>
+<p>从定规则、估成交到算价差，各选一篇能明确指出误差来源的研究。前三篇核对全文，其余七篇只读摘要。引用均为 2026 年 arXiv v1 预印本，未确认同行评审通过。日期取提交记录，不能据此倒推可获得全文的时刻。未复跑作者模型。</p>
+<h3>① 暂停规则究竟保住了什么？</h3>
+<p><a href="https://arxiv.org/abs/2612.35567">2612.35567 · 7 月 29 日提交</a>　封面另标 12 月 23 日。研究把价差从强回归转入弱回归、再转回来，分别当作需要尽快识别的变化。最难的是在尚不知道未来路径时决定是否继续参与。</p>
+<p><strong>样本与成本</strong>　主例覆盖 2020 年 1 月至 2025 年 12 月。开仓和平仓各按当时两腿名义金额之和的 0.10% 收费。价差很小也可能要交易很大的两腿金额，因此不能只拿价差乘费率。最大回撤由 52.85% 收窄至 45.48%，改善 7.37 个百分点。</p>
+<p><strong>留出与最小反证</strong>　这六年是作者展示的回测窗口，不把它当成读者的盲测。冻结检测阈值和两腿计费方法，在文中窗口之后连续保留十二个月。若自适应规则的最大回撤不再更小，就撤回它能延续这项保护的推断。两条曲线都要保留空仓日。</p>
+<h3>② 同一档撤掉一百股，轮到你了吗？</h3>
+<p><a href="https://arxiv.org/abs/2612.36065">2612.36065 · 12 月 22 日提交</a>　逐笔订单能说明被撤的单排在你前面还是后面。普通分档行情只显示总量少了多少。研究者用前者给后者提供训练标签，再按一次撤单对队列位置的影响给误差加权。</p>
+<p><strong>样本与成本</strong>　<a href="https://arxiv.org/pdf/2612.36065v1">论文表 7</a> 从 72 只美股中剔除只有 16 天数据的一只。其余 71 只股票的队列位置误差中位数从最佳固定规则的 6.57% 降至 2.98%，相差 3.59 个百分点。这里付出的代价是训练时需要逐单数据和重建订单簿的算力。误差下降没有直接给出省下的交易费。</p>
+<p><strong>留出与最小反证</strong>　2026 年 3–6 月间取 30 个交易日，20 天训练、10 天测试。把输入改成每 100 毫秒合并一次的快照，保持测试订单不变。若中位误差不再低于同样输入下的固定规则，就不要把逐事件表现移用到这种行情。</p>
+<h3>③ 便宜的开盘，可能先经过一道昂贵的筛选</h3>
+<p><a href="https://arxiv.org/abs/2612.35574">2612.35574 · 8 月 7 日提交</a>　作者从每份合约首笔成交开始计时，比较头 24 小时的挂单价差。一个容易漏掉的细节是，首笔成交时还不知道合约以后会有多热闹。</p>
+<p><strong>样本与成本</strong>　<a href="https://arxiv.org/pdf/2612.35574v1">论文样本段及表 2 左栏</a> 覆盖 2025 年 10 月至 2026 年 3 月，要求有窗口内订单簿记录且累计成交额至少 5,000 USDC 等。497,506 份合约筛剩 162,342 份。首笔时体育类报价价差中位数为 3 美分，经济类为 21 美分。七倍差距比较的是买卖双方报价距离，不含完整手续费和冲击成本。</p>
+<p><strong>留出与最小反证</strong>　该表做历史分组比较，未见针对这项排序的独立未来留出。取下一批新合约，只用首笔时已知条件入组，保留后来沉寂的合约。若两类中位数顺序反转，便不能把旧排序拿来预测新开盘。没有双边报价的合约单列，不能把价差填零。</p>
+<h3>另外七篇值得留下的问题</h3>
+<ul>
+<li><a href="https://arxiv.org/abs/2612.36754">2612.36754 · 12/22</a>　收益正负号的随机性随采样间隔改变。把逐笔和日度数据各算一次，才知道结论依赖哪把尺子。</li>
+<li><a href="https://arxiv.org/abs/2612.37404">2612.37404 · 12/21</a>　研究截至 2026 年 1 月推出的 AI 模型。若买家能按任务分别选模型，最弱能力还会决定整个平台的价值吗？</li>
+<li><a href="https://arxiv.org/abs/2612.37441">2612.37441 · 12/22</a>　作者从近五十年逾十万篇新闻提取能源通胀信号。应按文章首次刊发时间切分，检验报道在油价之外还有多少信息。</li>
+<li><a href="https://arxiv.org/abs/2612.37459">2612.37459 · 12/22</a>　德国日前电价模型用剩余负荷和天然气价格区分状态。普通时段预测相近，尖峰小时还相近吗？</li>
+<li><a href="https://arxiv.org/abs/2612.37550">2612.37550 · 12/22</a>　2000–2023 年、80 个经济体及其余地区的电子产业网络，把生产地点和控制权分开。多一个产地，未必多一个独立供应方。</li>
+<li><a href="https://arxiv.org/abs/2612.37692">2612.37692 · 12/22</a>　美式期权提前行权调整把部分计算移到离线训练。比较速度时要加上重新生成训练集的次数。</li>
+<li><a href="https://arxiv.org/abs/2612.37019">2612.37019 · 11/25</a>　街景图像新旧与人口密度的相关方向在两座城市间翻转。把整座城市留出，比随机留几张图更能检验迁移。</li>
+</ul>
+<h2 id="s3">03　五则新闻，用同一把尺子读两次</h2>
+<h3>美国 · 总数没变，增长来源变了</h3>
+<p><strong>事实</strong>　<a href="https://www.bea.gov/news/2026/gdp-third-estimate-industries-corporate-profits-state-gdp-and-state-personal-income-3rd">美国经济分析局 12/23</a> 第三次估计显示，三季度实际 GDP 环比折年增长 4.3%，与第二次相同。投资和出口上修，消费支出下修。</p>
+<p><strong>传导与期限</strong>　若消费修订反映持续疲弱，下一季度更依赖其他支出。<strong>反证</strong>　实际消费连续回升便削弱这一解释。<strong>1 月 29 日</strong>查四季度已发布估计及消费贡献，不能把 4.3% 当作同比。</p>
+<h3>加拿大 · 商品部门抵过了服务业回落</h3>
+<p><strong>事实</strong>　<a href="https://www150.statcan.gc.ca/n1/daily-quotidien/261223/dq261223a-eng.htm">加拿大统计局 12/23</a> 报告 10 月实际 GDP 环比增加 0.2%。商品生产行业增长 1.2%，服务行业下降 0.2%。两者在经济中的权重不同。</p>
+<p><strong>传导与期限</strong>　若采矿、制造改善只维持一个月，总量未必能连续增长。<strong>反证</strong>　服务业转正且增长行业增多，就不再称扩张集中。<strong>2 月 1 日</strong>查下一期行业表及 10 月修订。</p>
+<h3>英国 · 把十月的旧数字换掉</h3>
+<p><strong>事实</strong>　<a href="https://www.ons.gov.uk/businessindustryandtrade/retailindustry/bulletins/retailsales/november2026">英国国家统计局 12/18</a> 估计大不列颠 11 月零售量环比增加 0.3%，10 月增幅从 0.7% 修至 0.6%。用同版数据，增速放慢 0.3 个百分点。</p>
+<p><strong>传导与期限</strong>　若促销提前释放需求，接下来一两个月销量可能回吐。<strong>反证</strong>　节后销量仍升且多类商品同步改善，提前消费解释就变弱。<strong>2 月 26 日</strong>查季调销售量和修订值。</p>
+<h3>欧元区 · 公告日和生效日相隔六天</h3>
+<p><strong>事实</strong>　<a href="https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.mp261217~97b834c192.en.html">欧洲央行 12/17</a> 决定上调三项关键利率各 25 个基点，12 月 23 日起存款便利、主要再融资和边际贷款便利利率依次为 2.75%、2.90%、3.15%。</p>
+<p><strong>传导与期限</strong>　若隔夜市场跟随政策，资金价格可在几个交易日内调整。给合同计息时应先看生效日。<strong>反证</strong>　跨年后隔夜利率与存款便利利率之差持续扩大，就要另查流动性。<strong>1 月 12 日</strong>按交易日核对两者。</p>
+<h3>美国汽油 · 每加仑少付多少</h3>
+<p><strong>事实</strong>　<a href="https://www.eia.gov/petroleum/gasdiesel/">美国能源信息署 12/22 周报</a> 列示全国普通汽油每加仑均价从 12 月 14 日的 3.393 美元降至 21 日的 3.324 美元。按 12 加仑计算，同量少付约 0.83 美元。</p>
+<p><strong>传导与期限</strong>　若降价持续数周，通勤家庭的燃油支出可能下降。<strong>反证</strong>　行驶里程增加可抵消单价降幅。<strong>12 月 29 日</strong>按原日期核对历史周表。周报链接会滚动，不能直接取最新一列。</p>
+<h2 id="s4">04　五项中长期复查</h2>
+<p>以下是编辑日历。除汽油周报的 12 月 29 日为 2026 年外，后续日期均在 2027 年。若数据尚未发布，登记最后可见月份，不用预测补空。</p>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>周期与主题</th>
+<th>指标</th>
+<th>何时改判</th>
+<th>复查日</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一季 · 美国增长</td>
+<td>实际消费对 GDP 增长的贡献</td>
+<td>消费贡献回升，撤回增长依赖其他部门的推测</td>
+<td>03/31</td>
+</tr>
+<tr>
+<td>一季 · 加拿大扩张面</td>
+<td>服务业实际产出与增长行业数</td>
+<td>服务业连续两月增长且行业覆盖面扩大，撤回集中判断</td>
+<td>03/02</td>
+</tr>
+<tr>
+<td>三个月 · 英国零售</td>
+<td>季调销量三个月对前三个月变化</td>
+<td>跨过节日仍增长，不再优先解释为促销透支</td>
+<td>03/26</td>
+</tr>
+<tr>
+<td>六周 · 欧元区资金</td>
+<td>欧元短期利率减存款便利利率</td>
+<td>节后利差回到会前范围，放弃持续偏离假设</td>
+<td>02/05</td>
+</tr>
+<tr>
+<td>两个月 · 美国油费</td>
+<td>普通汽油周均价与固定 12 加仑账单</td>
+<td>连续四周高于 12 月 14 日基线，降价缓解说失效</td>
+<td>02/19</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><strong>给下一张回测表留一句批注</strong>　先记下收益、波动和空仓日如何处理，再看作者把哪一列加了粗。</p><footer><p>期刊日期 2026-12-24 · <a href="https://automorphic-research.github.io/daily-essence/010.html">互动版</a> · <a href="https://automorphic-research.github.io/daily-essence/010.pdf" download>下载 PDF</a></p><p>AI 辅助整理，未经独立审校。原创文字采用 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>，第三方资料权利归各自权利人。</p><a href="./">全部期刊</a> · <a href="009.html">上一期</a> · <a href="feed.xml">RSS 订阅</a></footer></main><script>
+const buttons=document.querySelectorAll('button'), rows=document.querySelector('tbody').rows;
+buttons.forEach(b=>b.onclick=()=>{
+ const k=Number(b.dataset.i), x=parseFloat(rows[k===0?0:1].cells[1].textContent), y=parseFloat(rows[k===1?1:0].cells[2].textContent);
+ buttons.forEach(t=>t.setAttribute('aria-pressed',String(b===t)));
+ document.querySelector('output').textContent=b.textContent+'　'+x+' ÷ '+y+' ≈ '+(x/y).toFixed(3);
+});
+</script></html>
