@@ -289,7 +289,15 @@
     }
     .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
 
+    @media (max-width: 960px) {
+      header { position: static; }
+      .nav-inner { flex-wrap: wrap; height: auto; padding-block: 14px; }
+      nav { flex-wrap: wrap; }
+    }
     @media (max-width: 720px) {
+      body { overflow-wrap: anywhere; }
+      .grid-2, .grid-4 { grid-template-columns: minmax(0, 1fr); }
+      .cta-row .btn { width: 100%; min-height: 44px; justify-content: center; text-align: center; }
       .brand-sub { display: none; }
       nav { gap: 14px; font-size: 0.85rem; }
       .hero { padding: 48px 0 40px; }
@@ -323,11 +331,20 @@
         curated primary-source SEC EDGAR evidence manifests, and reproducible diagnostics so quantitative pipelines
         and AI coding agents catch recycled tickers, coverage gaps, and bi-temporal leakage before backtesting.
       </p>
+      <div class="cta-row" aria-label="Payroll revision checks">
+        <a class="btn btn-primary" href="./daily-essence/002.html">Try 002 · 试算非农修订</a>
+        <a class="btn" href="./payroll-crossings/">美国非农就业修订跨阈值表</a>
+        <a class="btn" href="./payroll-crossings/payroll-crossings-v0.1.0-rc1.csv" download>Download CSV · 跨阈值表</a>
+        <a class="btn" href="https://github.com/automorphic-research/macro-clock-us/issues/new?template=vintage-check.yml">Report a table discrepancy · 反馈表格差异</a>
+      </div>
+      <p>002 uses 50,000 and 60,000 jobs. The separate CSV uses 150,000 jobs.
+        <a href="https://github.com/automorphic-research/daily-essence/issues/new?template=vintage-check.yml">Give feedback on 002</a>
+      </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#flagship">Run 15-Second Demo (v0.1.1)</a>
         <a class="btn" href="https://github.com/automorphic-research/pit-spine-us" target="_blank" rel="noopener">pit-spine-us on GitHub</a>
         <a class="btn" href="https://github.com/automorphic-research/macro-clock-us">Macro Clock · Replay US data</a>
-        <a class="btn" href="./payroll-crossings/">美国非农就业修订跨阈值表</a>
+
         <a class="btn" href="./daily-essence/">Daily Essence · 每日精华 ↗</a>
         <a class="btn" href="#founder">Founder &amp; Collaboration</a>
         <a class="btn" href="https://huggingface.co/automorphic-research" target="_blank" rel="noopener">Hugging Face Datasets</a>
